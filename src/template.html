@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06030f">
+<meta name="description" content="ORBITAL 星穹观测台 — 把每一个信号，变成看得见的全景。一座为数据智能而生的实时天文台：黑曜石引力核、熔金吸积数据盘、信号星图与轨道决策仪器。">
+<title>ORBITAL — The Observatory for Every Signal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306030f'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%2305020c' stroke='%23ffc46b' stroke-width='2.5'/%3E%3Cellipse cx='32' cy='32' rx='28' ry='9' fill='none' stroke='%23ffb35c' stroke-width='2' transform='rotate(-22 32 32)'/%3E%3Ccircle cx='53' cy='22' r='2.4' fill='%23ffe9c4'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/*__FONTS__*/
+/*__STYLE__*/
+</style>
+</head>
+<body>
+<a class="skip-link" href="#intelligence">跳过到：信号图谱</a>
+
+<div class="universe-fallback" aria-hidden="true"></div>
+<canvas id="universe" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Custom aperture cursor (desktop / fine pointer only) -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <span class="cursor__halo"></span>
+  <span class="cursor__ring"></span>
+  <span class="cursor__arc"></span>
+  <span class="cursor__ticks"></span>
+  <span class="cursor__dot"></span>
+  <span class="cursor__label" id="cursorLabel"></span>
+</div>
+
+<!-- ─────────── TOP BAR ─────────── -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#observe" data-cursor="HOME" aria-label="ORBITAL — 回到观测台顶部">
+    <svg class="brand__mark" viewBox="0 0 34 34" width="26" height="26" fill="none" aria-hidden="true">
+      <circle cx="17" cy="17" r="6.3" fill="#06030f" stroke="#ffd28a" stroke-width="1.3"/>
+      <ellipse cx="17" cy="17" rx="15.2" ry="4.8" stroke="#ffc46b" stroke-width="1" transform="rotate(-24 17 17)" opacity=".9"/>
+      <ellipse cx="17" cy="17" rx="13" ry="4.2" stroke="#ff7fa3" stroke-width=".8" transform="rotate(28 17 17)" opacity=".75"/>
+      <circle cx="29.3" cy="10.8" r="1.4" fill="#fff0d2"/>
+      <circle cx="6.2" cy="24.6" r="1" fill="#7fe7ff"/>
+    </svg>
+    <span class="brand__word">ORBITAL</span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a class="nav__link" href="#instrument" data-act="2" data-cursor="VIEW">PLATFORM</a>
+    <a class="nav__link" href="#intelligence" data-act="1" data-cursor="VIEW">INTELLIGENCE</a>
+    <a class="nav__link" href="#scale" data-act="3" data-cursor="VIEW">CUSTOMERS</a>
+    <a class="nav__link" href="#access" data-act="4" data-cursor="VIEW">PRICING</a>
+  </nav>
+  <div class="topbar__actions">
+    <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" title="开启或关闭程序化天文台声景">
+      <span class="sound-btn__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="sound-btn__text" id="soundLabel">SOUND OFF</span>
+    </button>
+    <a class="btn-access" id="navAccess" href="#access" data-cursor="REQUEST">REQUEST ACCESS</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+  </div>
+  <div class="topbar__progress" id="topProgress" aria-hidden="true"></div>
+</header>
+
+<!-- Mobile navigation overlay -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu__inner">
+    <p class="mobile-menu__kicker">ORBITAL — OBSERVATORY INDEX</p>
+    <nav class="mobile-menu__nav" aria-label="移动端导航">
+      <a href="#observe"><span>01</span>OBSERVE<em>观测</em></a>
+      <a href="#intelligence"><span>02</span>INTELLIGENCE<em>信号图谱</em></a>
+      <a href="#instrument"><span>03</span>INSTRUMENT<em>轨道仪器</em></a>
+      <a href="#scale"><span>04</span>SCALE<em>规模即确定性</em></a>
+      <a href="#access"><span>05</span>ACCESS<em>进入观测站</em></a>
+    </nav>
+    <div class="mobile-menu__foot"><span>THE OBSERVATORY FOR EVERY SIGNAL.</span><small>WEBGL · GPU PARTICLES · WEB AUDIO · 2026</small></div>
+  </div>
+</div>
+
+<!-- Persistent vertical act label -->
+<div class="edge-label" id="edgeLabel" aria-hidden="true">
+  <i class="edge-label__line"></i>
+  <span id="edgeText">01 — OBSERVE</span>
+</div>
+
+<main id="main">
+
+  <!-- ═══════════ ACT 01 · OBSERVE / HERO ═══════════ -->
+  <section class="act act--hero" id="observe" data-act="0" aria-label="Observe — See Everything">
+    <div class="pin hero__pin" id="heroStage" data-cursor="DRAG TO ORBIT">
+      <div class="hero__scrim" aria-hidden="true"></div>
+      <div class="hero__content" id="heroContent">
+        <p class="hero__kicker reveal"><span class="gold-dot"></span>DATA INTELLIGENCE, REIMAGINED</p>
+        <h1 class="hero__title" id="heroTitle" aria-label="See Everything">
+          <span class="hero__line hero__line--see" aria-hidden="true"><span class="word" data-word="SEE">SEE</span></span>
+          <span class="hero__line hero__line--everything" aria-hidden="true"><span class="word word--italic" data-word="EVERYTHING">EVERYTHING</span></span>
+        </h1>
+        <div class="hero__rule" id="heroRule" aria-hidden="true"></div>
+        <p class="hero__sub reveal">THE OBSERVATORY FOR EVERY SIGNAL.</p>
+        <p class="hero__zh reveal">把每一束微弱的信号，都变成看得见的全景。</p>
+      </div>
+
+      <div class="hero__annotations" aria-hidden="true">
+        <div class="annot annot--a"><i></i><span>SIGNAL CORE</span><b>OBSERVING</b></div>
+        <div class="annot annot--b"><i></i><span>ACCRETION FLOW</span><b>LIVE FEED</b></div>
+      </div>
+
+      <div class="hero__bottom">
+        <a class="explore" id="exploreBtn" href="#intelligence" data-cursor="ENTER">
+          <span class="explore__orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6.2l9.2 5.8L9 17.8z" fill="currentColor"/></svg></span>
+          <span class="explore__label">EXPLORE THE PLATFORM</span>
+        </a>
+        <div class="hero__gesture" aria-hidden="true"><span>DRAG TO ORBIT</span><i></i><span>CLICK TO SEND A SIGNAL</span></div>
+        <div class="hero__metrics" aria-label="Platform telemetry">
+          <div class="metric"><b>1.2B</b><span>EVENTS / SEC</span></div>
+          <div class="metric"><b>99.999%</b><span>UPTIME</span></div>
+          <div class="metric"><b>142</b><span>EDGE REGIONS</span></div>
+        </div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true"><span>SCROLL TO DESCEND</span><i></i></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ ACT 02 · INTELLIGENCE / SIGNAL ATLAS ═══════════ -->
+  <section class="act act--atlas" id="intelligence" data-act="1" aria-label="Intelligence — Signal Atlas">
+    <div class="pin atlas__pin">
+      <div class="atlas__scrim" aria-hidden="true"></div>
+      <div class="atlas__copy">
+        <p class="act-kicker reveal"><span>02 — INTELLIGENCE</span><i></i><em>SIGNAL ATLAS / 信号图谱</em></p>
+        <h2 class="atlas__title reveal">Every signal,<br><em>finally in sight.</em></h2>
+        <p class="atlas__zh reveal">每一束微弱的信号，都值得被看见。</p>
+        <p class="atlas__body reveal">ORBITAL 把散落在 142 个边缘区域里的数百万次业务脉冲，织成一张实时演化的信号星图。收入、产品、风险与基础设施，第一次在同一片天空里同时显形。</p>
+        <div class="atlas__domains reveal" role="group" aria-label="按领域筛选信号">
+          <button class="domain is-active" type="button" data-domain="all" aria-pressed="true"><i></i>ALL <b>142</b></button>
+          <button class="domain domain--revenue" type="button" data-domain="revenue" aria-pressed="false"><i></i>REVENUE <b>42</b></button>
+          <button class="domain domain--product" type="button" data-domain="product" aria-pressed="false"><i></i>PRODUCT <b>38</b></button>
+          <button class="domain domain--risk" type="button" data-domain="risk" aria-pressed="false"><i></i>RISK <b>28</b></button>
+          <button class="domain domain--infra" type="button" data-domain="infra" aria-pressed="false"><i></i>INFRA <b>34</b></button>
+        </div>
+        <p class="atlas__hint reveal"><span>DRAG TO ROTATE THE SKY</span><i></i><span>SELECT A STAR TO TRACE ITS SIGNAL</span></p>
+      </div>
+
+      <div class="atlas__stage" id="atlasStage">
+        <div class="atlas__halo" aria-hidden="true"></div>
+        <canvas id="atlas" aria-label="可交互的三维信号星图。拖动旋转星空，悬停或点击星点查看信号详情；键盘用户可使用右侧 NEXT SIGNAL 与领域筛选按钮。"></canvas>
+        <div class="atlas__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="atlas__meta atlas__meta--top" aria-hidden="true">
+          <span><i class="pulse-dot"></i>SIGNAL ATLAS · LIVE</span>
+          <span>FRAME <b id="atlasFrame">0421</b></span>
+        </div>
+        <div class="atlas__meta atlas__meta--bottom" aria-hidden="true">
+          <span id="atlasCoords">RA 14h 29m · DEC +37°</span>
+          <span id="atlasCount">142 NODES IN VIEW</span>
+        </div>
+        <div class="atlas__tip" id="atlasTip" role="tooltip" aria-hidden="true"></div>
+
+        <aside class="dossier" id="dossier" aria-live="polite" aria-label="选中信号详情" data-domain="revenue">
+          <div class="dossier__head">
+            <span class="dossier__domain"><i></i><b id="dosDomain">REVENUE</b></span>
+            <span class="dossier__id" id="dosId">REV-001 · DACH</span>
+          </div>
+          <h3 class="dossier__title" id="dosTitle">DACH enterprise renewals are accelerating.</h3>
+          <div class="dossier__metric-row">
+            <b class="dossier__metric" id="dosMetric">+$1.84M</b>
+            <span class="dossier__delta" id="dosDelta">▲ 18.6% / HR · VS 7-DAY BASELINE</span>
+          </div>
+          <div class="dossier__chart" aria-hidden="true">
+            <svg viewBox="0 0 280 46" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="dosGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#ffc46b" stop-opacity=".2"/>
+                  <stop offset=".55" stop-color="#ffc46b" stop-opacity=".85"/>
+                  <stop offset="1" stop-color="#fff3d4"/>
+                </linearGradient>
+                <linearGradient id="dosAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffc46b" stop-opacity=".32"/>
+                  <stop offset="1" stop-color="#ffc46b" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path id="dosArea" fill="url(#dosAreaGrad)" d=""/>
+              <path id="dosLine" fill="none" stroke="url(#dosGrad)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d=""/>
+            </svg>
+          </div>
+          <p class="dossier__note" id="dosNote">Traced across 14 correlated signals in the last 24h.</p>
+          <div class="dossier__foot">
+            <span class="dossier__sources" id="dosSources">BILLING · CRM · PRODUCT</span>
+            <button class="dossier__next" id="dosNext" type="button" data-cursor="TRACE">NEXT SIGNAL <span>→</span></button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ ACT 03 · INSTRUMENT / ORBITAL DECK ═══════════ -->
+  <section class="act act--deck" id="instrument" data-act="2" aria-label="Platform — The Orbital Deck">
+    <div class="pin deck__pin">
+      <div class="deck__scrim" aria-hidden="true"></div>
+      <div class="deck__copy">
+        <p class="act-kicker reveal"><span>03 — INSTRUMENT</span><i></i><em>ORBITAL DECK / 决策仪器</em></p>
+        <h2 class="deck__title reveal">From signal<br><em>to certainty.</em></h2>
+        <p class="deck__zh reveal">从一束信号，到下一个确定的选择。</p>
+        <p class="deck__body reveal">感知、理解、行动——三个镜头，共用同一片实时数据天空。这不是另一块仪表盘，而是一台为决策而生的天文仪器。</p>
+        <div class="deck__tabs reveal" role="tablist" aria-label="Orbital Deck 镜头" aria-orientation="vertical">
+          <button class="deck-tab is-active" id="tab-sense" role="tab" type="button" aria-selected="true" aria-controls="panel-sense" tabindex="0" data-mode="sense" data-cursor="SELECT">
+            <span class="deck-tab__num">01</span><span class="deck-tab__body"><b>SENSE</b><small>感知 · Ingest every wavelength</small></span><span class="deck-tab__arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="deck-tab" id="tab-reason" role="tab" type="button" aria-selected="false" aria-controls="panel-reason" tabindex="-1" data-mode="reason" data-cursor="SELECT">
+            <span class="deck-tab__num">02</span><span class="deck-tab__body"><b>REASON</b><small>理解 · Ask in plain language</small></span><span class="deck-tab__arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="deck-tab" id="tab-act" role="tab" type="button" aria-selected="false" aria-controls="panel-act" tabindex="-1" data-mode="act" data-cursor="SELECT">
+            <span class="deck-tab__num">03</span><span class="deck-tab__body"><b>ACT</b><small>行动 · Let the playbook run</small></span><span class="deck-tab__arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <p class="deck__hint reveal" aria-hidden="true">USE <kbd>←</kbd> <kbd>→</kbd> TO ROTATE THE LENSES</p>
+      </div>
+
+      <div class="deck__stage">
+        <div class="instrument" id="instrumentBox" data-mode="sense">
+          <div class="instrument__aura" aria-hidden="true"></div>
+          <svg class="instrument__rings" viewBox="0 0 800 800" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff2d2"/><stop offset=".35" stop-color="#ffc46b"/><stop offset=".7" stop-color="#ff8f9f"/><stop offset="1" stop-color="#ffc46b"/>
+              </linearGradient>
+              <radialGradient id="ringGlow" cx=".5" cy=".5" r=".5">
+                <stop offset=".55" stop-color="#ffc46b" stop-opacity="0"/><stop offset=".82" stop-color="#ffc46b" stop-opacity=".1"/><stop offset="1" stop-color="#ffc46b" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="400" cy="400" r="386" stroke="rgba(255,246,232,.16)" stroke-width="1"/>
+            <circle cx="400" cy="400" r="352" stroke="rgba(255,246,232,.1)" stroke-width="1" stroke-dasharray="1 8"/>
+            <circle cx="400" cy="400" r="270" fill="url(#ringGlow)"/>
+            <g id="deckTicks"></g>
+            <g class="rings__spin" style="transform-origin:400px 400px">
+              <circle cx="400" cy="400" r="368" stroke="url(#ringGold)" stroke-width="1.2" stroke-dasharray="150 110 30 110 240 100" opacity=".78"/>
+              <circle cx="400" cy="400" r="335" stroke="rgba(255,246,232,.24)" stroke-width="1" stroke-dasharray="2 14"/>
+            </g>
+            <g class="rings__spin rings__spin--rev" style="transform-origin:400px 400px">
+              <circle cx="400" cy="400" r="310" stroke="var(--deck-accent, #ffc46b)" stroke-width="1.2" stroke-dasharray="120 380" opacity=".7"/>
+              <circle cx="400" cy="400" r="292" stroke="rgba(255,246,232,.16)" stroke-width=".8" stroke-dasharray="60 200 20 200"/>
+            </g>
+            <g id="deckModeArc" style="transform-origin:400px 400px; transition: transform 1s cubic-bezier(.22,.8,.24,1)">
+              <circle cx="400" cy="400" r="382" stroke="var(--deck-accent, #ffc46b)" stroke-width="2" stroke-linecap="round" stroke-dasharray="104 2302" transform="rotate(-62 400 400)" opacity=".95"/>
+              <circle cx="400" cy="400" r="382" stroke="var(--deck-accent, #ffc46b)" stroke-width="1" opacity=".35"/>
+              <circle cx="226.4" cy="273.3" r="4" fill="#fff5df"/>
+            </g>
+            <g stroke="rgba(255,246,232,.36)" stroke-width="1">
+              <path d="M400 10v10M400 780v10M10 400h10M780 400h10"/>
+            </g>
+          </svg>
+          <div class="instrument__coord instrument__coord--tl">ORBITAL DECK <i>·</i> MK III</div>
+          <div class="instrument__coord instrument__coord--br"><span id="deckCode">LENS 01 / SENSE</span></div>
+          <div class="instrument__coords" aria-hidden="true"><span id="deckCoordTop">N 48° 08′ · E 011° 34′</span><span id="deckCoordBottom">SIGNAL LOCK · STREAMING</span></div>
+
+          <div class="instrument__panel" id="deckPanel">
+            <!-- SENSE -->
+            <div class="deck-mode is-active" id="panel-sense" role="tabpanel" aria-labelledby="tab-sense" data-mode="sense">
+              <div class="mode-head"><span>01 — SENSE / 感知</span><span class="live-pill"><i class="pulse-dot"></i>INGESTING LIVE</span></div>
+              <div class="sense__scope">
+                <canvas id="senseCanvas" aria-hidden="true"></canvas>
+                <div class="sense__readout"><b id="sensePrimary">2.4T</b><span>EVENTS INGESTED / DAY</span></div>
+                <div class="sense__orbit-label sense__orbit-label--l">WEBHOOKS</div>
+                <div class="sense__orbit-label sense__orbit-label--r">WAREHOUSES</div>
+                <div class="sense__orbit-label sense__orbit-label--bl">BILLING</div>
+                <div class="sense__orbit-label sense__orbit-label--tr">PRODUCT</div>
+              </div>
+              <div class="sense__grid">
+                <div><b>48<small>ms</small></b><span>p99 QUERY LATENCY</span></div>
+                <div><b>142</b><span>EDGE REGIONS</span></div>
+                <div><b>0</b><span>SIGNALS LEFT BEHIND</span></div>
+              </div>
+              <div class="mode-actions">
+                <button class="deck-action" id="senseSurge" type="button" data-cursor="SURGE"><span>INJECT A SIGNAL SURGE</span><i aria-hidden="true">↗</i></button>
+              </div>
+              <p class="deck-foot" id="senseFoot">38 sources streaming · schema drift auto-repaired · lineage intact</p>
+            </div>
+
+            <!-- REASON -->
+            <div class="deck-mode" id="panel-reason" role="tabpanel" aria-labelledby="tab-reason" data-mode="reason" hidden>
+              <div class="mode-head"><span>02 — REASON / 理解</span><span class="live-pill"><i class="pulse-dot"></i>COPILOT READY</span></div>
+              <div class="reason__ask">
+                <form class="ask" id="askForm" autocomplete="off" novalidate>
+                  <span class="ask__prompt" aria-hidden="true">›</span>
+                  <input class="ask__input" id="askInput" type="text" placeholder="Ask the observatory…" aria-label="向 ORBITAL 提问" maxlength="120" spellcheck="false">
+                  <button class="ask__submit" type="submit" aria-label="提问" data-cursor="ASK"><span>ASK</span><i aria-hidden="true">↵</i></button>
+                </form>
+                <div class="reason__chips" id="askChips" aria-label="示例问题">
+                  <button type="button" class="ask-chip" data-ask="Why did enterprise revenue spike?" data-cursor="ASK">Why did revenue spike?</button>
+                  <button type="button" class="ask-chip" data-ask="Which region is at risk?" data-cursor="ASK">Which region is at risk?</button>
+                  <button type="button" class="ask-chip" data-ask="What changed in product usage?" data-cursor="ASK">What changed in usage?</button>
+                </div>
+              </div>
+              <div class="reason__answer" id="reasonAnswer" aria-live="polite">
+                <div class="answer__tag"><span class="answer__tag-name"><i class="pulse-dot"></i><b id="answerTag">SIGNAL SYNTHESIS</b></span><span id="answerConf">94% CONFIDENCE</span></div>
+                <h3 class="answer__title" id="answerTitle">DACH renewals are accelerating.</h3>
+                <p class="answer__text" id="answerText">Enterprise renewals in DACH rose 18.6% week-over-week — led by 14 accounts expanding seats after workflow adoption jumped 31%.</p>
+                <div class="answer__bottom">
+                  <svg class="answer__chart" viewBox="0 0 172 44" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="ansGrad" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0" stop-color="#ff8fb0" stop-opacity=".25"/><stop offset=".5" stop-color="#ffc46b" stop-opacity=".8"/><stop offset="1" stop-color="#fff3d4"/>
+                      </linearGradient>
+                      <linearGradient id="ansAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#ffc46b" stop-opacity=".3"/><stop offset="1" stop-color="#ffc46b" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <path id="answerArea" fill="url(#ansAreaGrad)" d=""/>
+                    <path id="answerLine" fill="none" stroke="url(#ansGrad)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d=""/>
+                  </svg>
+                  <div class="answer__metric"><b id="answerMetric">+18.6%</b><span id="answerMetricLabel">vs. 7-day baseline</span></div>
+                </div>
+                <p class="answer__sources" id="answerSources">TRACED · 14 CORRELATED SIGNALS · BILLING / CRM / PRODUCT</p>
+                <div class="answer__scan" aria-hidden="true"><i></i><span>TRACING 1,284,903 LIVE SIGNALS…</span></div>
+              </div>
+              <div class="mode-actions">
+                <button class="deck-action deck-action--quiet" id="reasonNext" type="button" data-cursor="ASK"><span>TRY ANOTHER SIGNAL</span><i aria-hidden="true">↻</i></button>
+              </div>
+              <p class="deck-foot">Simulated intelligence · answers are generated locally from a demo signal bank.</p>
+            </div>
+
+            <!-- ACT -->
+            <div class="deck-mode" id="panel-act" role="tabpanel" aria-labelledby="tab-act" data-mode="act" hidden>
+              <div class="mode-head"><span>03 — ACT / 行动</span><span class="live-pill"><i class="pulse-dot"></i>AUTONOMY ARMED</span></div>
+              <div class="playbooks" id="playbooks" role="group" aria-label="选择剧本">
+                <button type="button" class="playbook is-active" data-playbook="0" aria-pressed="true" data-cursor="SELECT">REVENUE DEFENSE</button>
+                <button type="button" class="playbook" data-playbook="1" aria-pressed="false" data-cursor="SELECT">ANOMALY SHIELD</button>
+                <button type="button" class="playbook" data-playbook="2" aria-pressed="false" data-cursor="SELECT">CHURN GUARD</button>
+              </div>
+              <div class="flow" aria-hidden="true">
+                <svg class="flow__lines" id="flowLines" viewBox="0 0 480 112" preserveAspectRatio="none"></svg>
+                <div class="flow__nodes" id="flowNodes"></div>
+              </div>
+              <div class="act__controls">
+                <div class="act__status" id="actStatus" role="status" aria-live="polite"><i></i><span id="actStatusText">READY · REVENUE DEFENSE</span></div>
+                <button class="deck-action" id="runPlaybook" type="button" data-cursor="RUN"><span id="runLabel">RUN PLAYBOOK</span><i aria-hidden="true">▶</i></button>
+              </div>
+              <div class="act__outcomes" id="actOutcomes" aria-label="剧本成效">
+                <div><b data-out="0">−62%</b><span>TIME TO RESPONSE</span></div>
+                <div><b data-out="1">$2.1M</b><span>REVENUE PROTECTED</span></div>
+                <div><b data-out="2">4</b><span>ACCOUNTS ENGAGED</span></div>
+              </div>
+              <p class="deck-foot">Every action is traced, attributed and reversible — autonomy with an audit trail.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ ACT 04 · SCALE / THE SCALE OF CERTAINTY ═══════════ -->
+  <section class="act act--scale" id="scale" data-act="3" aria-label="Customers — The Scale of Certainty">
+    <div class="pin scale__pin">
+      <div class="scale__scrim" aria-hidden="true"></div>
+      <div class="scale__orbits" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="scale__head">
+        <p class="act-kicker reveal"><span>04 — SCALE</span><i></i><em>THE SCALE OF CERTAINTY / 规模即确定性</em></p>
+        <h2 class="scale__title reveal">The scale <em>of certainty.</em></h2>
+        <p class="scale__zh reveal">当规模覆盖每一处，确定性才真正开始。</p>
+      </div>
+      <div class="scale__metrics" id="scaleMetrics">
+        <button class="stat is-probed" type="button" data-stat="0" data-cursor="PROBE" aria-label="1.2 billion events per second — 探测该指标">
+          <span class="stat__glow" aria-hidden="true"></span>
+          <span class="stat__idx">A — VELOCITY</span>
+          <span class="stat__value"><b data-count-to="1.2" data-decimals="1">1.2</b><em>B</em></span>
+          <span class="stat__unit">EVENTS / SECOND</span>
+          <span class="stat__desc">每一次点击、支付、查询与心跳，都在发生的瞬间被看见。</span>
+        </button>
+        <button class="stat" type="button" data-stat="1" data-cursor="PROBE" aria-label="99.999 percent uptime — 探测该指标">
+          <span class="stat__glow" aria-hidden="true"></span>
+          <span class="stat__idx">B — CERTAINTY</span>
+          <span class="stat__value"><b data-count-to="99.999" data-decimals="3">99.999</b><em>%</em></span>
+          <span class="stat__unit">UPTIME</span>
+          <span class="stat__desc">天空不会熄灭。最重要的决策，永远有一束稳定的光。</span>
+        </button>
+        <button class="stat" type="button" data-stat="2" data-cursor="PROBE" aria-label="142 edge regions — 探测该指标">
+          <span class="stat__glow" aria-hidden="true"></span>
+          <span class="stat__idx">C — REACH</span>
+          <span class="stat__value"><b data-count-to="142" data-decimals="0">142</b></span>
+          <span class="stat__unit">EDGE REGIONS</span>
+          <span class="stat__desc">从法兰克福到新加坡，每一个边缘区域都是同一天空的一部分。</span>
+        </button>
+      </div>
+      <div class="scale__probe" id="scaleProbe">
+        <span class="scale__probe-label"><i class="pulse-dot"></i>TELESCOPE PROBE</span>
+        <span class="scale__probe-text" id="scaleProbeText">1.2B events/sec · 38 sources streaming · 3.4× peak-season headroom</span>
+        <span class="scale__probe-coords" id="scaleProbeCoords">PROBING A / VELOCITY</span>
+      </div>
+      <div class="scale__trust">
+        <span class="scale__trust-label">OBSERVED BY TEAMS AT</span>
+        <div class="scale__logos" aria-label="虚构客户名称">
+          <span class="logo logo--a">AURELIA</span><span class="logo logo--b">Northwind</span><span class="logo logo--c">VANTA</span><span class="logo logo--d">Helios</span><span class="logo logo--e">LUMEN</span><span class="logo logo--f">KITE/</span>
+        </div>
+        <span class="scale__tiny">FICTIONAL CUSTOMERS · CONCEPT DEMO</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ ACT 05 · ACCESS / REQUEST ACCESS & FOOTER ═══════════ -->
+  <section class="act act--access" id="access" data-act="4" aria-label="Request access">
+    <div class="access__inner" id="accessInner">
+      <div class="access__scrim" aria-hidden="true"></div>
+      <div class="access__copy">
+        <p class="act-kicker reveal"><span>05 — ACCESS</span><i></i><em>FINAL OBSERVATION / 进入观测站</em></p>
+        <h2 class="access__title reveal"><span>Come see</span><em>everything.</em></h2>
+        <p class="access__zh reveal">登上你自己的观测台。</p>
+        <p class="access__body reveal">ORBITAL 面向企业数据团队开放预约演示。留下工作邮箱，下一次观测窗口开启时，我们会为你留好位置。</p>
+        <form class="access__form reveal" id="accessForm" novalidate>
+          <label class="sr-only" for="accessEmail">工作邮箱</label>
+          <div class="access__field" id="accessField">
+            <svg class="access__mail" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.4"/><path d="M4 7l8 6 8-6"/></svg>
+            <input id="accessEmail" name="email" type="email" placeholder="you@company.com" autocomplete="email" spellcheck="false" aria-describedby="accessError" required>
+            <button class="access__submit" id="accessSubmit" type="submit" data-cursor="SEND"><span id="accessSubmitText">REQUEST ACCESS</span><i aria-hidden="true">→</i></button>
+          </div>
+          <p class="access__error" id="accessError" role="alert"></p>
+          <p class="access__fine">ENTERPRISE OBSERVATORY · DEDICATED ONBOARDING · ZERO NOISE<br>概念演示：表单仅在本地校验，不会发送或保存任何数据。</p>
+        </form>
+        <div class="access__success" id="accessSuccess" role="status" aria-live="polite" hidden>
+          <p class="success__eyebrow"><i class="pulse-dot"></i>SIGNAL RECEIVED</p>
+          <h3 class="success__title">Your seat under the sky is reserved.</h3>
+          <p class="success__text">We'll reach out to <b id="successEmail"></b> when the next observation window opens.</p>
+          <p class="success__note">概念演示 · 未发送任何数据</p>
+          <button class="success__reset" id="accessReset" type="button" data-cursor="RESET">SEND ANOTHER SIGNAL ↻</button>
+        </div>
+        <div class="access__aside reveal" aria-hidden="true"><span>ENTERPRISE OBSERVATORY</span><i></i><span>CUSTOM DEPLOYMENT</span><i></i><span>DEDICATED SIGNAL ARCHITECT</span></div>
+      </div>
+
+      <div class="access__side-note" aria-hidden="true">
+        <span><i class="pulse-dot"></i>OBSERVATION WINDOW · OPEN</span>
+        <span>FINAL COORDINATES · 48°08′N 11°34′E</span>
+      </div>
+
+      <footer class="footer" id="footer">
+        <div class="footer__brand">
+          <a class="brand brand--footer" href="#observe" data-cursor="HOME" aria-label="ORBITAL — 回到顶部">
+            <svg class="brand__mark" viewBox="0 0 34 34" width="26" height="26" fill="none" aria-hidden="true">
+              <circle cx="17" cy="17" r="6.3" fill="#06030f" stroke="#ffd28a" stroke-width="1.3"/>
+              <ellipse cx="17" cy="17" rx="15.2" ry="4.8" stroke="#ffc46b" stroke-width="1" transform="rotate(-24 17 17)" opacity=".9"/>
+              <ellipse cx="17" cy="17" rx="13" ry="4.2" stroke="#ff7fa3" stroke-width=".8" transform="rotate(28 17 17)" opacity=".75"/>
+              <circle cx="29.3" cy="10.8" r="1.4" fill="#fff0d2"/><circle cx="6.2" cy="24.6" r="1" fill="#7fe7ff"/>
+            </svg>
+            <span class="brand__word">ORBITAL</span>
+          </a>
+          <p>The observatory for every signal.</p>
+        </div>
+        <div class="footer__cols">
+          <div class="footer__col"><span>OBSERVATORY</span><a href="#observe">Observe</a><a href="#intelligence">Signal Atlas</a><a href="#instrument">Orbital Deck</a></div>
+          <div class="footer__col"><span>ENTERPRISE</span><a href="#scale">Scale</a><a href="#access">Request Access</a><a href="#instrument">Book a Demo</a></div>
+          <div class="footer__col footer__col--status"><span>SKY STATUS</span><b><i class="pulse-dot"></i>ALL SIGNALS NOMINAL</b><small>07:59:59 UTC · FINAL OBSERVATION</small></div>
+        </div>
+        <div class="footer__legal">
+          <span>© 2026 ORBITAL OBSERVATORY</span>
+          <span>CONCEPT DEMO · FICTIONAL METRICS, CUSTOMERS &amp; SIGNALS</span>
+          <span>WEBGL · GPU PARTICLES · WEB AUDIO · ZERO EXTERNAL ASSETS</span>
+        </div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<div class="debug" id="debug" aria-hidden="true"></div>
+<noscript>
+  <div class="noscript">本页的星云、黑曜石引力核、吸积数据盘与交互星图均由 JavaScript 实时生成。当前脚本被禁用：全部介绍文案仍可阅读；开启 JavaScript 即可进入观测台。</div>
+</noscript>
+<script>
+/*__SCRIPT__*/
+</script>
+</body>
+</html>

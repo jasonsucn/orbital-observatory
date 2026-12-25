@@ -1,0 +1,858 @@
+{
+  "generatedAt": "2026-12-25T01:06:11.252Z",
+  "browser": "Chromium headless + D3D11 / NVIDIA RTX 4060 Laptop (Playwright)",
+  "runs": [
+    {
+      "label": "desktop-high",
+      "query": "?quality=high",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "dsf": 1,
+      "mobile": false,
+      "results": [
+        {
+          "act": "hero",
+          "fps": 60.2,
+          "avgMs": 16.61,
+          "p95Ms": 16.7,
+          "maxGapMs": 16.8,
+          "frames": 157,
+          "peakSparks": 0,
+          "peakRings": 0,
+          "rendered": [
+            1354,
+            846
+          ],
+          "scale": 1,
+          "ms": {
+            "update": 0.6000000000931323,
+            "gl": 2,
+            "aux": 0.10000000009313226,
+            "total": 2.7000000001862645
+          },
+          "freeSparks": 0,
+          "rings": 0,
+          "activeAct": 0,
+          "activeActExpected": 0
+        },
+        {
+          "act": "atlas",
+          "fps": 60.1,
+          "avgMs": 16.63,
+          "p95Ms": 16.7,
+          "maxGapMs": 16.8,
+          "frames": 157,
+          "peakSparks": 0,
+          "peakRings": 0,
+          "rendered": [
+            1354,
+            846
+          ],
+          "scale": 1,
+          "ms": {
+            "update": 0.6000000000931323,
+            "gl": 0.10000000009313226,
+            "aux": 1,
+            "total": 1.7000000001862645
+          },
+          "freeSparks": 0,
+          "rings": 0,
+          "activeAct": 1,
+          "activeActExpected": 1
+        },
+        {
+          "act": "deck",
+          "fps": 60.3,
+          "avgMs": 16.58,
+          "p95Ms": 16.8,
+          "maxGapMs": 33.4,
+          "frames": 157,
+          "peakSparks": 64,
+          "peakRings": 2,
+          "rendered": [
+            1354,
+            846
+          ],
+          "scale": 1,
+          "ms": {
+            "update": 0.5,
+            "gl": 1.2000000001862645,
+            "aux": 0.2999999998137355,
+            "total": 2
+          },
+          "freeSparks": 0,
+          "rings": 0,
+          "activeAct": 2,
+          "activeActExpected": 2
+        },
+        {
+          "act": "scale",
+          "fps": 60.1,
+          "avgMs": 16.63,
+          "p95Ms": 16.7,
+          "maxGapMs": 16.8,
+          "frames": 157,
+          "peakSparks": 0,
+          "peakRings": 0,
+          "rendered": [
+            1354,
+            846
+          ],
+          "scale": 1,
+          "ms": {
+            "update": 0.5,
+            "gl": 1.099999999627471,
+            "aux": 0,
+            "total": 1.599999999627471
+          },
+          "freeSparks": 0,
+          "rings": 0,
+          "activeAct": 3,
+          "activeActExpected": 3
+        },
+        {
+          "act": "access",
+          "fps": 60.1,
+          "avgMs": 16.63,
+          "p95Ms": 16.7,
+          "maxGapMs": 16.8,
+          "frames": 157,
+          "peakSparks": 0,
+          "peakRings": 0,
+          "rendered": [
+            1354,
+            846
+          ],
+          "scale": 1,
+          "ms": {
+            "update": 0.6000000000931323,
+            "gl": 1.3999999999068677,
+            "aux": 0,
+            "total": 2
+          },
+          "freeSparks": 0,
+          "rings": 0,
+          "activeAct": 4,
+          "activeActExpected": 4
+        }
+      ],
+      "stress": {
+        "fps": 60.2,
+        "avgMs": 16.61,
+        "p95Ms": 16.8,
+        "peakSparks": 174,
+        "peakRings": 6
+      },
+      "final": {
+        "fps": 60,
+        "ms": {
+          "update": 0.5,
+          "gl": 1.1999999997206032,
+          "aux": 0,
+          "total": 1.6999999997206032
+        },
+        "scale": 1,
+        "gl": true,
+        "glError": "",
+        "rendered": [
+          1354,
+          846
+        ],
+        "view": [
+          1440,
+          900
+        ],
+        "activeAct": 0,
+        "scrollY": 0,
+        "maxScroll": 6570,
+        "u": {
+          "sx": 0.6984130864525221,
+          "sy": 0.4185839141669392,
+          "sr": 0.20499216686774613,
+          "disk": 0.9999260198145162,
+          "roll": 0.24366507227314482,
+          "tilt": 0.2924036563178442,
+          "nebula": 0.9999668214162675,
+          "ncX": 0.5000062837719986,
+          "ncY": 0.4600023873008277,
+          "swirl": 0.200016977832951,
+          "hue": 0.000002476720017719942,
+          "gold": 0.9999694879497991,
+          "corona": 0.9999667945761734,
+          "spin": 25.47909999999971
+        },
+        "pulse": {
+          "x": 0.4027777777777778,
+          "y": 0.35555555555555557,
+          "start": 25061.5,
+          "strength": 1
+        },
+        "flare": 0,
+        "reduced": false,
+        "audio": {
+          "available": true,
+          "enabled": false,
+          "state": "none"
+        },
+        "fx": {
+          "freeSparks": 0,
+          "rings": 0
+        },
+        "dbg": {
+          "stage": "built",
+          "n": 20058,
+          "dbgOrbit": 2517,
+          "dbgSample": {
+            "sx": 1083.7,
+            "sy": 194.8,
+            "wx": 78,
+            "wy": 181.9,
+            "r": 600.2,
+            "Z": 588.2
+          },
+          "diskVis": 1,
+          "list": 3100
+        }
+      },
+      "errors": []
+    },
+    {
+      "label": "desktop-auto",
+      "query": "",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "dsf": 1,
+      "mobile": false,
+      "results": [
+        {
+          "act": "hero",
+          "fps": 60.2,
+          "avgMs": 16.62,
+          "p95Ms": 16.7,
+          "maxGapMs": 16.8,
+          "frames": 157,
+          "peakSparks": 0,
+          "peakRings": 0,
+          "rendered": [
+            1238,
+            774
+          ],
+          "scale": 1,
+          "ms": {
+            "update": 0.6000000000931323,
+            "gl": 1.3999999999068677,
+            "aux": 0,
+            "total": 2
+          },
+          "freeSparks": 0,
+          "rings": 0,
+          "activeAct": 0,
+          "activeActExpected": 0
+        },
+        {
+          "act": "atlas",
+          "fps": 60.1,
+          "avgMs": 16.64,
+          "p95Ms": 16.8,
+          "maxGapMs": 16.8,
+          "frames": 157,
+          "peakSparks": 0,
+          "peakRings": 0,
+          "rendered": [
+            1238,
+            774
+          ],
+          "scale": 1,
+          "ms": {
+            "update": 0.7000000001862645,
+            "gl": 0.10000000009313226,
+            "aux": 0.8999999999068677,
+            "total": 1.7000000001862645
+          },
+          "freeSparks": 0,
+          "rings": 0,
+          "activeAct": 1,
+          "activeActExpected": 1
+        },
+        {
+          "act": "deck",
+          "fps": 60.4,
+          "avgMs": 16.55,
+          "p95Ms": 16.7,
+          "maxGapMs": 16.8,
+          "frames": 158,
+          "peakSparks": 64,
+          "peakRings": 2,
+          "rendered": [
+            1238,
+            774
+          ],
+          "scale": 1,
+          "ms": {
+            "update": 0.6000000000931323,
+            "gl": 1.5,
+            "aux": 0.6000000000931323,
+            "total": 2.7000000001862645
+          },
+          "freeSparks": 0,
+          "rings": 0,
+          "activeAct": 2,
+          "activeActExpected": 2
+        },
+        {
+          "act": "scale",
+          "fps": 60.1,
+          "avgMs": 16.64,
+          "p95Ms": 16.8,
+          "maxGapMs": 16.8,
+          "frames": 157,
+          "peakSparks": 0,
+          "peakRings": 0,
+          "rendered": [
+            1238,
+            774
+          ],
+          "scale": 1,
+          "ms": {
+            "update": 0.599999999627471,
+            "gl": 1.1000000000931323,
+            "aux": 0,
+            "total": 1.6999999997206032
+          },
+          "freeSparks": 0,
+          "rings": 0,
+          "activeAct": 3,
+          "activeActExpected": 3
+        },
+        {
+          "act": "access",
+          "fps": 60.1,
+          "avgMs": 16.63,
+          "p95Ms": 16.7,
+          "maxGapMs": 16.8,
+          "frames": 157,
+          "peakSparks": 0,
+          "peakRings": 0,
+          "rendered": [
+            1238,
+            774
+          ],
+          "scale": 1,
+          "ms": {
+            "update": 0.6000000000931323,
+            "gl": 1,
+            "aux": 0,
+            "total": 1.6000000000931323
+          },
+          "freeSparks": 0,
+          "rings": 0,
+          "activeAct": 4,
+          "activeActExpected": 4
+        }
+      ],
+      "stress": {
+        "fps": 60.2,
+        "avgMs": 16.61,
+        "p95Ms": 16.8,
+        "peakSparks": 174,
+        "peakRings": 6
+      },
+      "final": {
+        "fps": 60,
+        "ms": {
+          "update": 0.5,
+          "gl": 1,
+          "aux": 0,
+          "total": 1.5
+        },
+        "scale": 1,
+        "gl": true,
+        "glError": "",
+        "rendered": [
+          1238,
+          774
+        ],
+        "view": [
+          1440,
+          900
+        ],
+        "activeAct": 0,
+        "scrollY": 0,
+        "maxScroll": 6570,
+        "u": {
+          "sx": 0.6984112806068149,
+          "sy": 0.41858554973089984,
+          "sr": 0.20499171204120303,
+          "disk": 0.9999217228989107,
+          "roll": 0.2436575918357444,
+          "tilt": 0.2924038488438268,
+          "nebula": 0.9999648935099815,
+          "ncX": 0.5000066492269367,
+          "ncY": 0.4600025261303478,
+          "swirl": 0.20001796386681145,
+          "hue": 0.0000026203598405364556,
+          "gold": 0.9999677159872932,
+          "corona": 0.9999648664998019,
+          "spin": 25.52559999999973
+        },
+        "pulse": {
+          "x": 0.4027777777777778,
+          "y": 0.35555555555555557,
+          "start": 23554.19999999972,
+          "strength": 1
+        },
+        "flare": 0,
+        "reduced": false,
+        "audio": {
+          "available": true,
+          "enabled": false,
+          "state": "none"
+        },
+        "fx": {
+          "freeSparks": 0,
+          "rings": 0
+        },
+        "dbg": {
+          "stage": "built",
+          "n": 19794,
+          "dbgOrbit": 2493,
+          "dbgSample": {
+            "sx": 1450.9,
+            "sy": 191.5,
+            "wx": 445.2,
+            "wy": 185.2,
+            "r": 516.3,
+            "Z": 198.2
+          },
+          "diskVis": 1,
+          "list": 3100
+        }
+      },
+      "errors": []
+    },
+    {
+      "label": "mobile-high",
+      "query": "?quality=high",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dsf": 2,
+      "mobile": true,
+      "results": [
+        {
+          "act": "hero",
+          "fps": 60.2,
+          "avgMs": 16.62,
+          "p95Ms": 16.8,
+          "maxGapMs": 16.8,
+          "frames": 157,
+          "peakSparks": 0,
+          "peakRings": 0,
+          "rendered": [
+            733,
+            1587
+          ],
+          "scale": 1,
+          "ms": {
+            "update": 0.5,
+            "gl": 0.900000000372529,
+            "aux": 0,
+            "total": 1.400000000372529
+          },
+          "freeSparks": 0,
+          "rings": 0,
+          "activeAct": 0,
+          "activeActExpected": 0
+        },
+        {
+          "act": "atlas",
+          "fps": 60.1,
+          "avgMs": 16.64,
+          "p95Ms": 16.7,
+          "maxGapMs": 16.8,
+          "frames": 157,
+          "peakSparks": 0,
+          "peakRings": 0,
+          "rendered": [
+            733,
+            1587
+          ],
+          "scale": 1,
+          "ms": {
+            "update": 0.7000000001862645,
+            "gl": 0,
+            "aux": 1,
+            "total": 1.7000000001862645
+          },
+          "freeSparks": 0,
+          "rings": 0,
+          "activeAct": 1,
+          "activeActExpected": 1
+        },
+        {
+          "act": "deck",
+          "fps": 60.2,
+          "avgMs": 16.62,
+          "p95Ms": 16.8,
+          "maxGapMs": 16.8,
+          "frames": 157,
+          "peakSparks": 36,
+          "peakRings": 2,
+          "rendered": [
+            733,
+            1587
+          ],
+          "scale": 1,
+          "ms": {
+            "update": 0.6000000000931323,
+            "gl": 1.1999999997206032,
+            "aux": 0.6000000000931323,
+            "total": 2.3999999999068677
+          },
+          "freeSparks": 0,
+          "rings": 0,
+          "activeAct": 2,
+          "activeActExpected": 2
+        },
+        {
+          "act": "scale",
+          "fps": 60.1,
+          "avgMs": 16.63,
+          "p95Ms": 16.8,
+          "maxGapMs": 16.8,
+          "frames": 157,
+          "peakSparks": 0,
+          "peakRings": 0,
+          "rendered": [
+            733,
+            1587
+          ],
+          "scale": 1,
+          "ms": {
+            "update": 1.2000000001862645,
+            "gl": 1.2999999998137355,
+            "aux": 0,
+            "total": 2.5
+          },
+          "freeSparks": 0,
+          "rings": 0,
+          "activeAct": 3,
+          "activeActExpected": 3
+        },
+        {
+          "act": "access",
+          "fps": 60.4,
+          "avgMs": 16.55,
+          "p95Ms": 16.7,
+          "maxGapMs": 16.8,
+          "frames": 158,
+          "peakSparks": 0,
+          "peakRings": 0,
+          "rendered": [
+            733,
+            1587
+          ],
+          "scale": 1,
+          "ms": {
+            "update": 0.5,
+            "gl": 1.099999999627471,
+            "aux": 0,
+            "total": 1.599999999627471
+          },
+          "freeSparks": 0,
+          "rings": 0,
+          "activeAct": 4,
+          "activeActExpected": 4
+        }
+      ],
+      "stress": null,
+      "final": {
+        "fps": 60,
+        "ms": {
+          "update": 0.5,
+          "gl": 1.099999999627471,
+          "aux": 0,
+          "total": 1.599999999627471
+        },
+        "scale": 1,
+        "gl": true,
+        "glError": "",
+        "rendered": [
+          733,
+          1587
+        ],
+        "view": [
+          390,
+          844
+        ],
+        "activeAct": 4,
+        "scrollY": 4355,
+        "maxScroll": 4482,
+        "u": {
+          "sx": 0.8188467653970589,
+          "sy": 0.2079803272292497,
+          "sr": 0.11185349780969059,
+          "disk": 0.793285289917783,
+          "roll": 0.2593155286832952,
+          "tilt": 0.3270127332415411,
+          "nebula": 0.9163374295327499,
+          "ncX": 0.500000000000001,
+          "ncY": 0.3209766875682859,
+          "swirl": 0.21926748893035228,
+          "hue": -0.003340738903386208,
+          "gold": 0.9945061506774385,
+          "corona": 0.9457270069486391,
+          "spin": 22.165745999999753
+        },
+        "pulse": {
+          "x": 0.5,
+          "y": 0.5,
+          "start": -99,
+          "strength": 0
+        },
+        "flare": 0,
+        "reduced": false,
+        "audio": {
+          "available": true,
+          "enabled": false,
+          "state": "none"
+        },
+        "fx": {
+          "freeSparks": 0,
+          "rings": 0
+        },
+        "dbg": {
+          "stage": "built",
+          "n": 14748,
+          "dbgOrbit": 1839,
+          "dbgSample": {
+            "sx": 152.6,
+            "sy": 241.1,
+            "wx": -166.7,
+            "wy": -65.6,
+            "r": 193.2,
+            "Z": -75.2
+          },
+          "diskVis": 1,
+          "list": 3100
+        }
+      },
+      "errors": []
+    },
+    {
+      "label": "mobile-auto",
+      "query": "",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dsf": 2,
+      "mobile": true,
+      "results": [
+        {
+          "act": "hero",
+          "fps": 60.3,
+          "avgMs": 16.59,
+          "p95Ms": 16.7,
+          "maxGapMs": 16.8,
+          "frames": 157,
+          "peakSparks": 0,
+          "peakRings": 0,
+          "rendered": [
+            718,
+            1553
+          ],
+          "scale": 1,
+          "ms": {
+            "update": 0.8999999999068677,
+            "gl": 0.900000000372529,
+            "aux": 0,
+            "total": 1.8000000002793968
+          },
+          "freeSparks": 0,
+          "rings": 0,
+          "activeAct": 0,
+          "activeActExpected": 0
+        },
+        {
+          "act": "atlas",
+          "fps": 60.1,
+          "avgMs": 16.64,
+          "p95Ms": 16.8,
+          "maxGapMs": 16.8,
+          "frames": 157,
+          "peakSparks": 0,
+          "peakRings": 0,
+          "rendered": [
+            718,
+            1553
+          ],
+          "scale": 1,
+          "ms": {
+            "update": 0.5,
+            "gl": 0,
+            "aux": 1,
+            "total": 1.5
+          },
+          "freeSparks": 0,
+          "rings": 0,
+          "activeAct": 1,
+          "activeActExpected": 1
+        },
+        {
+          "act": "deck",
+          "fps": 60.1,
+          "avgMs": 16.63,
+          "p95Ms": 16.8,
+          "maxGapMs": 16.8,
+          "frames": 157,
+          "peakSparks": 36,
+          "peakRings": 2,
+          "rendered": [
+            718,
+            1553
+          ],
+          "scale": 1,
+          "ms": {
+            "update": 0.5,
+            "gl": 1,
+            "aux": 0.5,
+            "total": 2
+          },
+          "freeSparks": 0,
+          "rings": 0,
+          "activeAct": 2,
+          "activeActExpected": 2
+        },
+        {
+          "act": "scale",
+          "fps": 60.3,
+          "avgMs": 16.57,
+          "p95Ms": 16.8,
+          "maxGapMs": 16.8,
+          "frames": 157,
+          "peakSparks": 0,
+          "peakRings": 0,
+          "rendered": [
+            718,
+            1553
+          ],
+          "scale": 1,
+          "ms": {
+            "update": 0.5,
+            "gl": 1,
+            "aux": 0,
+            "total": 1.5
+          },
+          "freeSparks": 0,
+          "rings": 0,
+          "activeAct": 3,
+          "activeActExpected": 3
+        },
+        {
+          "act": "access",
+          "fps": 60.4,
+          "avgMs": 16.55,
+          "p95Ms": 16.7,
+          "maxGapMs": 16.8,
+          "frames": 158,
+          "peakSparks": 0,
+          "peakRings": 0,
+          "rendered": [
+            718,
+            1553
+          ],
+          "scale": 1,
+          "ms": {
+            "update": 0.599999999627471,
+            "gl": 1.2000000001862645,
+            "aux": 0,
+            "total": 1.7999999998137355
+          },
+          "freeSparks": 0,
+          "rings": 0,
+          "activeAct": 4,
+          "activeActExpected": 4
+        }
+      ],
+      "stress": null,
+      "final": {
+        "fps": 60,
+        "ms": {
+          "update": 0.599999999627471,
+          "gl": 1.2000000001862645,
+          "aux": 0,
+          "total": 1.7999999998137355
+        },
+        "scale": 1,
+        "gl": true,
+        "glError": "",
+        "rendered": [
+          718,
+          1553
+        ],
+        "view": [
+          390,
+          844
+        ],
+        "activeAct": 4,
+        "scrollY": 4355,
+        "maxScroll": 4482,
+        "u": {
+          "sx": 0.818846765171915,
+          "sy": 0.20798031209445214,
+          "sr": 0.11185349544131809,
+          "disk": 0.7932851798182037,
+          "roll": 0.2593158444816015,
+          "tilt": 0.3270127323226406,
+          "nebula": 0.9163373694001812,
+          "ncX": 0.500000000000001,
+          "ncY": 0.3209767037276642,
+          "swirl": 0.21926747708154998,
+          "hue": -0.003340728172821794,
+          "gold": 0.9945060608534435,
+          "corona": 0.945726937136438,
+          "spin": 22.175699999999765
+        },
+        "pulse": {
+          "x": 0.5,
+          "y": 0.5,
+          "start": -99,
+          "strength": 0
+        },
+        "flare": 0,
+        "reduced": false,
+        "audio": {
+          "available": true,
+          "enabled": false,
+          "state": "none"
+        },
+        "fx": {
+          "freeSparks": 0,
+          "rings": 0
+        },
+        "dbg": {
+          "stage": "built",
+          "n": 14916,
+          "dbgOrbit": 1870,
+          "dbgSample": {
+            "sx": -2.3,
+            "sy": 255.2,
+            "wx": -321.6,
+            "wy": -79.7,
+            "r": 332.9,
+            "Z": 33.2
+          },
+          "diskVis": 1,
+          "list": 3100
+        }
+      },
+      "errors": []
+    }
+  ]
+}
